@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
 
 
-const icon = require('../assets/LogoObscuro.png');
+const icon = require('../assets/LogoOficial1.png');
 
 export default function RecuperarContraseña() {
     const insets = useSafeAreaInsets();
@@ -13,7 +13,7 @@ export default function RecuperarContraseña() {
     
     return (
         <LinearGradient
-              colors={['#004AAD', '#ffffff']}
+              colors={['#e0fbfc', '#98c1d9']}
               style={{ flex: 1 }}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
@@ -21,8 +21,8 @@ export default function RecuperarContraseña() {
               <View
                 style={{
                   flex: 1,
-                  paddingTop: insets.top,
-                  paddingBottom: insets.bottom,
+                  paddingTop: insets.top+50,
+                  paddingBottom: insets.bottom+75,
                 }}
               >
                 <View style={{ alignItems: 'center', marginTop: 10 }}>
@@ -47,7 +47,7 @@ export default function RecuperarContraseña() {
                   <TextInput
                     style={stylesCs.input}
                     placeholder='Favor de ingresar el codigo'
-                    placeholderTextColor={'white'}
+                    placeholderTextColor={'black'}
                     onChangeText={setCodigo}
                     value={Codigo}
                   />  
@@ -76,7 +76,7 @@ const stylesCs = StyleSheet.create({
   botones: {
     marginTop: 20,
     height: 50,
-    backgroundColor: '#000000',
+    backgroundColor: '#293241',
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 10,
@@ -90,7 +90,7 @@ const stylesCs = StyleSheet.create({
   text: {
     fontSize: 24,
     marginBottom: 10,
-    color: '#000000',
+    color: '#293241',
   },
   title: {
     fontSize: 30,
@@ -99,7 +99,7 @@ const stylesCs = StyleSheet.create({
     color: '#000000',
   },
   input: {
-    height: 40,
+    height: 60,
     marginBottom: 20,
     borderWidth: 2,
     padding: 10,
@@ -111,7 +111,7 @@ const stylesCs = StyleSheet.create({
     fontWeight: '500',
   },
   textLink:{
-    color: '#ffffff',
+    color: '#293241',
     marginTop: 10,
     fontSize: 16,
     fontWeight: 'bold',

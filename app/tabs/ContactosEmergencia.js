@@ -4,6 +4,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import React from "react";
 import { Link } from "expo-router";
 import { router } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 
 
 
@@ -41,7 +42,7 @@ export default function ContactosEmergencia() {
         <Text style={styles.title}>Contactos de Emergencia</Text>
 
         <FlatList
-          style={{ padding: 20 }}
+          
           data={contacts}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (

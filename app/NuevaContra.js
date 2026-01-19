@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
 
-const icon = require('../assets/LogoObscuro.png');
+const icon = require('../assets/LogoOficial1.png');
 
 export default function NuevaContraseña() {
     const insets = useSafeAreaInsets();
@@ -13,7 +13,7 @@ export default function NuevaContraseña() {
     
     return (
         <LinearGradient
-              colors={['#004AAD', '#ffffff']}
+              colors={['#98c1d9', '#e0fbfc']}
               style={{ flex: 1 }}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
@@ -22,8 +22,8 @@ export default function NuevaContraseña() {
                   <View
                                 style={{
                                   flex: 1,
-                                  paddingTop: insets.top,
-                                  paddingBottom: insets.bottom,
+                                  paddingTop: insets.top+50,
+                                  paddingBottom: insets.bottom+75,
                                 }}
                               >
                                 <View style={{ alignItems: 'center', marginTop: 10 }}>
@@ -48,7 +48,7 @@ export default function NuevaContraseña() {
                                   <TextInput
                                     style={stylesCs.input}
                                     placeholder='Favor de ingresar la nueva contraseña'
-                                    placeholderTextColor={'white'}
+                                    placeholderTextColor={'black'}
                                     onChangeText={setNuevaContra}
                                     value={NuevaContra}
                                   />
@@ -56,7 +56,7 @@ export default function NuevaContraseña() {
                                     <TextInput
                                     style={stylesCs.input}
                                     placeholder='Favor de confirmar la nueva contraseña'
-                                    placeholderTextColor={'white'}
+                                    placeholderTextColor={'black'}
                                     onChangeText={setConfirmarContra}
                                     value={ConfirmarContra}
                                     />  
@@ -78,7 +78,7 @@ const stylesCs = StyleSheet.create({
   botones: {
     marginTop: 20,
     height: 50,
-    backgroundColor: '#000000',
+    backgroundColor: '#293241',
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 10,
@@ -92,7 +92,7 @@ const stylesCs = StyleSheet.create({
   text: {
     fontSize: 24,
     marginBottom: 10,
-    color: '#000000ff',
+    color: '#293241',
     fontWeight: '500',
   },
   title: {
@@ -102,7 +102,7 @@ const stylesCs = StyleSheet.create({
     color: '#000000',
   },
   input: {
-    height: 40,
+    height: 60,
     marginBottom: 20,
     borderWidth: 2,
     padding: 10,

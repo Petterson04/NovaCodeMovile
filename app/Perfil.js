@@ -24,8 +24,6 @@ export default function Perfil() {
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         >
-
-        
         <TouchableOpacity
                 onPress={() => router.back()}
                 style={{
@@ -33,9 +31,14 @@ export default function Perfil() {
                     paddingLeft: 15,
             }}
     >
+      
                 <Ionicons name="arrow-back" size={35} color="#fff" />
     </TouchableOpacity>
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: insets.top + 20, marginHorizontal: 20 }}>
+   
+
+    
+    
+        <View style={{ flex: 1, justifyContent: 'Flex-start', alignItems: 'center', paddingTop: insets.top + 20, marginHorizontal: 20, paddingBottom: insets.bottom + 20 }}>
             <Text style={styles.title}>Perfil View</Text>
             <Text style={styles.text}>Nombre</Text>
             <TextInput
@@ -83,11 +86,12 @@ export default function Perfil() {
                     {editMode ? 'Guardar' : 'Editar'}
                 </Text>
             </TouchableOpacity>
-                <Link 
-                    href="/"style={{ marginTop: 20, color: '#fff', textDecorationLine: 'underline' }}
-                >
-                    cerrar sesión
-                </Link>
+            <TouchableOpacity
+              style={styles.cerrarSesionBoton}
+              onPress={() => router.replace('/Login')}
+            >
+              <Text style={styles.textoBoton}>Cerrar Sesión</Text>
+            </TouchableOpacity>
         </View>
         </LinearGradient>
     );
@@ -121,8 +125,8 @@ const styles = StyleSheet.create({
     color: '#000000',
   },
   input: {
-    height: 40,
-    marginBottom: 20,
+    height: 45,
+    marginBottom: 15,
     borderWidth: 2,
     padding: 10,
     width: '83%',
@@ -138,6 +142,17 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     textDecorationLine: 'underline',
+  },
+  cerrarSesionBoton: {
+    marginTop: 20,
+    height: 40,
+    backgroundColor: '#FF3B30',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 10,
+    width: '60%',
+    
+    
   }
 });
 
