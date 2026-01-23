@@ -5,7 +5,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
 
 
-const icon = require('../assets/LogoOficial1.png');
+const icon = require('../assets/RecuperarContra.png');
+const Icon= require ("../assets/LogoClaro.png");
 
 export default function RecuperarContraseña() {
     const insets = useSafeAreaInsets();
@@ -18,6 +19,18 @@ export default function RecuperarContraseña() {
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
             >
+
+               <View style={{ alignItems: "flex-start", paddingTop:15 }}>
+                      <Image
+                        source={Icon}
+                        style={{
+                          width: 120,
+                          height: 120,
+                          resizeMode: "contain",
+                          
+                        }}
+                      />
+                    </View>
               <View
                 style={{
                   flex: 1,
