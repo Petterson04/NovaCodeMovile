@@ -1,43 +1,79 @@
 import {View, Text, TextInput, TouchableHighlight, Image, StyleSheet} from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { LinearGradient } from "expo-linear-gradient"
+import { router, useRouter } from "expo-router"
 import { Link } from "expo-router"
 import React from "react"
 
  const Icon= require ("../assets/LogoClaro.png")
- const Imagen= require ("../assets/RecuperarContra.png")
+ const Imagen= require ("../assets/Correo.png")
 
- export default function CorreoView(){
-    const insets = useSafeAreaInsets();
-    const [correo, setCorreo] = React.useState("");
 
-    return(
-<LinearGradient 
-    colors={["#98c1d9", "#e0fbfc"]}
-    style={{flex:1}}
-    
->
-        <View style={{alignItems: "flex-start", justifyContent: "flex-start"}}>
-            <Image 
-                source={Icon}
-                style={{width: "40%", height: "50%", resizeMode: "center", marginLeft: 20, flex:2}}
-            />
-        </View >
+export default function CorreoView() {
+  const insets = useSafeAreaInsets();
+  const [correo, setCorreo] = React.useState("");
 
-        <View style={{alignContent: "center", alignItems: "center", flex:3}}>
-            <Image 
-                source={Imagen}
-                style={{width: "40%", height: "40%", resizeMode: "contain"}}
-            />
-            <Text style={styles.text}>
-               Insertar correo para mandar codigo de verificacion
-            </Text>
-
-        </View>
-</LinearGradient>    
- )
+  const ValidarCorreo = () => {
+  if (correo.includes("@") && correo.includes(".")) {
+    router.push("/RecuperarContrasena");
+  } else {
+    alert("Por favor ingresa un correo válido.");
+  }
 }
 
+
+  return (
+    <LinearGradient
+      colors={["#98c1d9", "#e0fbfc"]}
+      style={{ flex: 1 }}
+    >
+      {/* LOGO */}
+      <View style={{ alignItems: "flex-start", paddingTop:15 }}>
+        <Image
+          source={Icon}
+          style={{
+            width: 120,
+            height: 120,
+            resizeMode: "contain",
+            
+          }}
+        />
+      </View>
+
+      {/* CONTENIDO */}
+      <View style={{ flex: 1, alignItems: "center", padding: 20, paddingTop:75 }}>
+        <Image
+          source={Imagen}
+          style={{ width: 200, height: 200, resizeMode: "contain", marginBottom:20 }}
+        />
+
+        <Text style={styles.text}>
+          Insertar correo para mandar código de verificación
+        </Text>
+
+        <TextInput
+          style={styles.input}
+          placeholder="Correo electrónico"
+          placeholderTextColor="#6c757d"
+          keyboardType="email-address"
+          value={correo}
+          onChangeText={setCorreo}
+        />
+        <Link href="/" style={styles.textLink}>
+          Regresar a inicio de sesión
+        </Link>
+
+        <TouchableHighlight style={styles.botones} 
+          onPress={() => {
+            ValidarCorreo();
+          }}
+        >
+          <Text style={styles.textoBoton}>Validar correo</Text>
+        </TouchableHighlight>
+      </View>
+    </LinearGradient>
+  );
+}
 
 
 const styles = StyleSheet.create({

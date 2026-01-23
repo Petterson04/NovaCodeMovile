@@ -1,17 +1,34 @@
 import React from 'react';
-import { View, Text, TextInput, Image, TouchableHighlight, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Image, TouchableHighlight, StyleSheet, TouchableWithoutFeedback } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
+import { router } from 'expo-router';
+import { Keyboard } from 'react-native';
 
-const icon = require('../assets/LogoOficial1.png');
+
+const icon = require('../assets/Recuperar.png');
+const Icon = require ("../assets/LogoClaro.png");
 
 export default function NuevaContraseña() {
     const insets = useSafeAreaInsets();
     const [NuevaContra, setNuevaContra] = React.useState('');
     const [ConfirmarContra, setConfirmarContra] = React.useState(''); 
+
+    const cambiarContraseña = () => {
+      if (NuevaContra !== ConfirmarContra) {
+        alert("Las contraseñas no coinciden.");
+      } else {
+        
+        alert("Contraseña cambiada exitosamente.");
+        router.push('/');
+      }
+
+    }
     
     return (
+       
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <LinearGradient
               colors={['#98c1d9', '#e0fbfc']}
               style={{ flex: 1 }}
@@ -19,18 +36,32 @@ export default function NuevaContraseña() {
                 end={{ x: 1, y: 1 }}
                 
               >
+                
+                <View style={{ alignItems: "flex-start", paddingTop:15 }}>
+                                      <Image
+                                        source={Icon}
+                                        style={{
+                                          width:  120,
+                                          height:  120,
+                                          resizeMode: "contain",
+                                          
+                                        }}
+                                      />
+                  </View>
+
                   <View
                                 style={{
                                   flex: 1,
-                                  paddingTop: insets.top+50,
-                                  paddingBottom: insets.bottom+75,
+                                  paddingTop: 75,
+                                  paddingBottom: insets.bottom + 75,
+                                  
                                 }}
                               >
-                                <View style={{ alignItems: 'center', marginTop: 10 }}>
-                                  
+                                
+                                  <View style={{ alignItems: 'center' }}>
                                   <Image
                                     source={icon}
-                                    style={{ width: 300, height: 200, resizeMode: 'center' }}
+                                    style={{ width: 200, height: 200, resizeMode: 'contain' }}
                                   />
                                 </View>
                         
@@ -39,8 +70,9 @@ export default function NuevaContraseña() {
                                     flex: 1,
                                     justifyContent: 'flex-start',
                                     alignItems: 'flex-start',
-                                    marginTop: 50,
+                                    marginTop: 15,
                                     paddingHorizontal: 20,
+                                    paddingBottom: 20,
                                   }}
                                 >
                                     <Text style={stylesCs.text}>Ingresa la nueva contraseña</Text>
@@ -60,16 +92,23 @@ export default function NuevaContraseña() {
                                     onChangeText={setConfirmarContra}
                                     value={ConfirmarContra}
                                     />  
-                                    <TouchableHighlight style={stylesCs.botones}>
-                                        <Link href="/">
+                                    <TouchableHighlight style={stylesCs.botones}
+                                    onPress={() => {
+                                    
+                                        cambiarContraseña();
+                                    }            }
+
+                                    >
+                                        
                                             <Text style={stylesCs.textoBoton}>Cambiar Contraseña</Text>
-                                        </Link>
+                                        
                                     </TouchableHighlight>
 
                                   
                                   </View>
                     </View>
               </LinearGradient>
+              </TouchableWithoutFeedback>
     );
 }
 
@@ -78,7 +117,7 @@ const stylesCs = StyleSheet.create({
   botones: {
     marginTop: 20,
     height: 50,
-    backgroundColor: '#293241',
+    backgroundColor: '#ee6c4d',
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 10,
