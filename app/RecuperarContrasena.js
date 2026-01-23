@@ -1,8 +1,10 @@
 import React from 'react';
-import { View, Text, TextInput, Image, TouchableHighlight, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Image, TouchableHighlight, StyleSheet, KeyboardAvoidingView, TouchableWithoutFeedback } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
+import { Keyboard, Platform } from 'react-native';
+
 
 
 const icon = require('../assets/RecuperarContra.png');
@@ -11,8 +13,24 @@ const Icon= require ("../assets/LogoClaro.png");
 export default function RecuperarContraseña() {
     const insets = useSafeAreaInsets();
     const [Codigo, setCodigo] = React.useState(''); 
+
+  
+
+
+
+const verificarCodigo = () => {
+  // Lógica para verificar el código
+  if (Codigo.length === 6) {
+    router.push('/NuevaContra');
+  } else {
+    alert("El código debe tener 6 dígitos.");
+  }
+}
     
     return (
+      
+    
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <LinearGradient
               colors={['#e0fbfc', '#98c1d9']}
               style={{ flex: 1 }}
@@ -20,12 +38,12 @@ export default function RecuperarContraseña() {
               end={{ x: 1, y: 1 }}
             >
 
-               <View style={{ alignItems: "flex-start", paddingTop:15 }}>
+                <View style={{ alignItems: "flex-start", paddingTop:15 }}>
                       <Image
                         source={Icon}
                         style={{
-                          width: 120,
-                          height: 120,
+                          width:  120,
+                          height:  120,
                           resizeMode: "contain",
                           
                         }}
@@ -34,24 +52,25 @@ export default function RecuperarContraseña() {
               <View
                 style={{
                   flex: 1,
-                  paddingTop: insets.top+50,
-                  paddingBottom: insets.bottom+75,
+                  paddingTop: 75,
+                  paddingBottom: insets.bottom + 75,
+                 
                 }}
               >
-                <View style={{ alignItems: 'center', marginTop: 10 }}>
+                <View style={{ alignItems: 'center' }}>
                   
                   <Image
                     source={icon}
-                    style={{ width: 300, height: 200, resizeMode: 'center' }}
+                    style={{ width: 200, height: 200, resizeMode: 'contain' }}
                   />
                 </View>
         
                 <View
                   style={{
                     flex: 1,
-                    justifyContent: 'flex-start',
-                    alignItems: 'flex-start',
-                    marginTop: 50,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    marginTop: 15,
                     paddingHorizontal: 20,
                   }}
                 >
@@ -63,6 +82,7 @@ export default function RecuperarContraseña() {
                     placeholderTextColor={'black'}
                     onChangeText={setCodigo}
                     value={Codigo}
+                    keyboardType="numeric"
                   />  
                   <Link href="/">
                   <Text style={stylesCs.textLink}>Regresar al inicio de sesión</Text>
@@ -72,14 +92,23 @@ export default function RecuperarContraseña() {
                   <TouchableHighlight style={{color: '#040076ff', marginTop: 10}}>
                     <Text style={stylesCs.textLink}>Reenviar Codigo</Text>
                   </TouchableHighlight>
-                  <TouchableHighlight style={stylesCs.botones}>
-                    <Link href="/NuevaContra">
+
+                  <TouchableHighlight style={stylesCs.botones}
+                    onPress={() => {
+                      
+                        verificarCodigo();
+                    }}           >
                       <Text style={stylesCs.textoBoton}>Verificar Codigo</Text>
-                    </Link>
                   </TouchableHighlight>
                 </View>
               </View>
+
             </LinearGradient>
+
+            
+        </TouchableWithoutFeedback>
+    
+
     )
 }
 
@@ -89,7 +118,7 @@ const stylesCs = StyleSheet.create({
   botones: {
     marginTop: 20,
     height: 50,
-    backgroundColor: '#293241',
+    backgroundColor: '#ee6c4d',
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 10,

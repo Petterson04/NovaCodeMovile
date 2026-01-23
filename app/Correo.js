@@ -13,6 +13,15 @@ export default function CorreoView() {
   const insets = useSafeAreaInsets();
   const [correo, setCorreo] = React.useState("");
 
+  const ValidarCorreo = () => {
+  if (correo.includes("@") && correo.includes(".")) {
+    router.push("/RecuperarContrasena");
+  } else {
+    alert("Por favor ingresa un correo válido.");
+  }
+}
+
+
   return (
     <LinearGradient
       colors={["#98c1d9", "#e0fbfc"]}
@@ -35,7 +44,7 @@ export default function CorreoView() {
       <View style={{ flex: 1, alignItems: "center", padding: 20, paddingTop:75 }}>
         <Image
           source={Imagen}
-          style={{ width: 200, height: 200, resizeMode: "contain" }}
+          style={{ width: 200, height: 200, resizeMode: "contain", marginBottom:20 }}
         />
 
         <Text style={styles.text}>
@@ -56,7 +65,7 @@ export default function CorreoView() {
 
         <TouchableHighlight style={styles.botones} 
           onPress={() => {
-            router.push('/RecuperarContrasena');
+            ValidarCorreo();
           }}
         >
           <Text style={styles.textoBoton}>Validar correo</Text>
@@ -65,6 +74,7 @@ export default function CorreoView() {
     </LinearGradient>
   );
 }
+
 
 const styles = StyleSheet.create({
   botones: {
