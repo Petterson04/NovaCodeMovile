@@ -118,6 +118,7 @@ const PerfilMedico = async () => {
           />
           <Text style={styles.textoBoton}>
             {editMode ? 'Guardar' : 'Editar'}
+            
           </Text>
         </TouchableOpacity>
       </View>

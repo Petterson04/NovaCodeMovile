@@ -39,6 +39,7 @@ export default function CorreoView() {
           }}
         />
       </View>
+      
 
       {/* CONTENIDO */}
       <View style={{ flex: 1, alignItems: "center", padding: 20, paddingTop:75 }}>

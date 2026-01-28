@@ -36,6 +36,8 @@ const verificarCodigo = () => {
               style={{ flex: 1 }}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
+
+              
             >
 
                 <View style={{ alignItems: "flex-start", paddingTop:15 }}>

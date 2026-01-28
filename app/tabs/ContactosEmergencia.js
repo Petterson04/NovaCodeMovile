@@ -29,8 +29,10 @@ export default function ContactosEmergencia() {
     const [contacts, setContacts] = useState([]);
 
   useEffect(() => {
+    
     ObtenerContactos();
 }, []);
+
 
 const ObtenerContactos = async () => {
   try{

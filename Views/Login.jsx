@@ -85,6 +85,7 @@ useEffect(() => {
           >
             {!keyboardVisible && (
             <Image
+            
               source={icon}
               style={{
               width: keyboardVisible ? 200 : 350,

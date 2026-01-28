@@ -19,6 +19,8 @@ export default function Perfil() {
     const [email, setEmail] = useState('')
     const [edad,setEdad]=useState('')
     const [telefono, setTelefono] = useState('')
+
+    
     
 
 

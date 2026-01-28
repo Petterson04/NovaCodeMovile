@@ -31,6 +31,7 @@ export default function NuevoContacto() {
     const NuevoContacto=async ()=>{
       const userId = await obtenerUserIdDesdeToken();
       console.log("USER ID OBTENIDO:", userId);
+      
       try{
         const respons = await api.post("/api/contactos",{  
         usuario_id: userId,
