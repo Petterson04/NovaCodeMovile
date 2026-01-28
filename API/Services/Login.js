@@ -10,12 +10,15 @@ export const login = async (correo, pwd)=>{
     });
 
     const token= response.data.token
+    const id = response.data.id
 
     await SecureStore.setItemAsync("token", token)
 
     return response.data
     console.log("Payload enviado:", { correo, password });
 };
+
+
 
 export const logout = async ()=> {
     await SecureStore.deleteItemAsync("token");

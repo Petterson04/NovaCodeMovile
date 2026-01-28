@@ -5,6 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from "expo-router";
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from "react";
+import api from "../API/base";
+
 
 
 
@@ -17,6 +19,12 @@ export default function Perfil() {
     const [email, setEmail] = useState('')
     const [edad,setEdad]=useState('')
     const [telefono, setTelefono] = useState('')
+
+    
+    
+
+
+
     return (
         <LinearGradient
         colors={['#004AAD', '#ffffff']}

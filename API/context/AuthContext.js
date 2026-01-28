@@ -16,6 +16,7 @@ export const AuthProvider = ({ children }) => {
     };
     loadToken();
   }, []);
+  
 const login = async (correo, password) => {
   try {
     const data = await loginService(correo, password);

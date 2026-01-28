@@ -5,14 +5,47 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { router } from 'expo-router';
+import api from "../API/base"
+import * as SecureStore from "expo-secure-store";
+import { jwtDecode } from "jwt-decode";
 
 
+
+const obtenerUserIdDesdeToken = async () => {
+  const token = await SecureStore.getItemAsync("token");
+
+  if (!token) return null;
+
+  const decoded = jwtDecode(token);
+  console.log("JWT DECODIFICADO:", decoded);
+
+  return decoded.userId; // o decoded.userId (depende tu backend)
+};
 
 export default function NuevoContacto() {
     const insets = useSafeAreaInsets();
-    const {nombre,setnombre}=useState('');
-    const {telefono,settelefono}=useState('');
-    const {relacion,setrelacion}=useState('');
+    const [nombre,setnombre]=useState('');
+    const [telefono,settelefono]=useState('');
+    const [relacion,setrelacion]=useState('');
+
+    const NuevoContacto=async ()=>{
+      const userId = await obtenerUserIdDesdeToken();
+      console.log("USER ID OBTENIDO:", userId);
+      
+      try{
+        const respons = await api.post("/api/contactos",{  
+        usuario_id: userId,
+        nombre: nombre,
+        numero: telefono,
+        parentesco: relacion, 
+  })
+        console.log("Contacto creado:", respons.data);
+      }catch(error){
+        console.log("STATUS:", error.response?.status);
+        console.log("DATA:", error.response?.data);
+    };
+    }
+
     return (
         <LinearGradient
             colors={['#004AAD', '#ffffff']}
@@ -41,6 +74,7 @@ export default function NuevoContacto() {
                 <TextInput
                     style={styles.input}
                     value={telefono}
+                    keyboardType='numeric'
                     onChangeText={settelefono}
                 />
                 <Text style={styles.text}>Relación</Text>
@@ -53,7 +87,7 @@ export default function NuevoContacto() {
                  style={styles.botones}
                  onPress={
                     () => {
-                        // Aquí puedes agregar la lógica para guardar el nuevo contacto
+                        NuevoContacto();
                         router.push('/tabs/ContactosEmergencia');
                          }
                 }

@@ -13,6 +13,7 @@ const Icon = require ("../assets/LogoClaro.png");
 export default function NuevaContraseña() {
     const insets = useSafeAreaInsets();
     const [NuevaContra, setNuevaContra] = React.useState('');
+    
     const [ConfirmarContra, setConfirmarContra] = React.useState(''); 
 
     const cambiarContraseña = () => {
