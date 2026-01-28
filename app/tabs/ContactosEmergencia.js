@@ -1,38 +1,57 @@
 import {View, Text, StyleSheet, TouchableHighlight, FlatList, TouchableOpacity} from "react-native";
 import { LinearGradient } from 'expo-linear-gradient';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "expo-router";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react";
+import api from "../../API/base" 
 
 
 
 
 
-const contacts = [
-  { id: '1', name: 'Juan Pérez', phone: '1234567890', relation: 'Hermano' },
-  { id: '2', name: 'María López', phone: '0987654321', relation: 'Amiga' },
-    { id: '3', name: 'Carlos Sánchez', phone: '5555555555', relation: 'Padre' },
-    { id: '4', name: 'Ana Gómez', phone: '4444444444', relation: 'Madre' },
+ 
 
-]
-
-const ContactCard = ({ name, phone, relation }) => {
+const ContactCard = ({ nombre, numero, parentesco }) => {
   return (
     <TouchableOpacity style={styles.card}>
-      <Text style={styles.name}>{name}</Text>
-      <Text>{relation}</Text>
-      <Text>{phone}</Text>
+      <Text style={styles.name}>{nombre}</Text>
+      <Text>{parentesco}</Text>
+      <Text>{numero}</Text>
     </TouchableOpacity>
   )
 } 
 
 export default function ContactosEmergencia() { 
     const insets = useSafeAreaInsets();
+    const [contacts, setContacts] = useState([]);
+
+  useEffect(() => {
+    ObtenerContactos();
+}, []);
+
+const ObtenerContactos = async () => {
+  try{
+    const response = await api.get("/api/contactos/me")
+
+
+    const data= response.data.contactos ;
+    console.log("Contactos de emergencia obtenidos:", data);
+    console.log(Object.keys(data));
+
+    setContacts(data);
+  }catch(error){
+    console.error("Error al obtener contactos de emergencia:", error);
+  }
+};
+
+
+
     return (
         <LinearGradient
-      colors={['#004AAD', '#ffffff']}
+   colors={["#98c1d9", "#e0fbfc"]}
       style={{ flex: 1 }}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
@@ -46,7 +65,7 @@ export default function ContactosEmergencia() {
           data={contacts}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
-            <ContactCard name={item.name} phone={item.phone} relation={item.relation} />
+            <ContactCard nombre={item.nombre} numero={item.numero} parentesco={item.parentesco} />
           )}
         />
         </View>
@@ -71,7 +90,7 @@ const styles = StyleSheet.create({
   botones: {
     marginTop: 20,
     height: 50,
-    backgroundColor: '#00BF63',
+    backgroundColor: '#ee6c4d',
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 10,

@@ -83,6 +83,7 @@ useEffect(() => {
               flex: 1,
             }}
           >
+            {!keyboardVisible && (
             <Image
               source={icon}
               style={{
@@ -90,7 +91,9 @@ useEffect(() => {
               height: keyboardVisible ? 250 : 450,
               resizeMode: "contain",
               }}
-/>
+            />
+            )}
+
           </View>
 
           <View
