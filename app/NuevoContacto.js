@@ -19,7 +19,7 @@ const obtenerUserIdDesdeToken = async () => {
   const decoded = jwtDecode(token);
   console.log("JWT DECODIFICADO:", decoded);
 
-  return decoded.userId; // o decoded.userId (depende tu backend)
+  return decoded.userId;
 };
 
 export default function NuevoContacto() {
@@ -48,7 +48,7 @@ export default function NuevoContacto() {
 
     return (
         <LinearGradient
-            colors={['#004AAD', '#ffffff']}
+            colors={["#98c1d9", "#e0fbfc"]}
             style={{ flex: 1 }}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}

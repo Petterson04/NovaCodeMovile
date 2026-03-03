@@ -4,6 +4,7 @@ import { LinearGradient } from "expo-linear-gradient"
 import { router, useRouter } from "expo-router"
 import { Link } from "expo-router"
 import React from "react"
+import api from "../API/base"
 
  const Icon= require ("../assets/LogoClaro.png")
  const Imagen= require ("../assets/Correo.png")
@@ -21,6 +22,23 @@ export default function CorreoView() {
   }
 }
 
+const correopost = async (navigate) => {
+  try {
+    const response = await api.post("/api/auth/forgot-password", {
+      correo: correo
+    });
+    console.log("Correo enviado:", response.data);
+  } catch (error) {
+    console.error("Error al enviar correo:", error);
+  }
+}
+
+const enviarDatos = () => {
+  router.push({
+    pathname: "/RecuperarContrasena",
+    params: { correo: correo }
+  });
+}
 
   return (
     <LinearGradient
@@ -66,7 +84,9 @@ export default function CorreoView() {
 
         <TouchableHighlight style={styles.botones} 
           onPress={() => {
+            correopost();
             ValidarCorreo();
+            enviarDatos();
           }}
         >
           <Text style={styles.textoBoton}>Validar correo</Text>

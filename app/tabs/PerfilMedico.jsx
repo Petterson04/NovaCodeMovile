@@ -1,8 +1,10 @@
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, TouchableWithoutFeedback, Keyboard } from "react-native";
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, TouchableWithoutFeedback, Keyboard,Image } from "react-native";
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState, useEffect } from "react";
 import { Ionicons } from '@expo/vector-icons';
 import  api  from "../../API/base";
+
+const Icon= require("../../assets/LogoClaro.png");
 
 export default function MedicalProfile() {
   const [editMode, setEditMode] = useState(false);
@@ -58,6 +60,16 @@ const PerfilMedico = async () => {
            colors={["#98c1d9", "#e0fbfc"]}
            style={{ flex: 1 }}
          >
+                <View style={{ alignItems: "flex-start", paddingTop:15 }}>
+                          <Image
+                              source={Icon}
+                              style={{
+                                width:  120,
+                                height:  100,
+                                resizeMode: "center",
+                              }}
+                          />
+                        </View>
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <Text style={styles.title}>Perfil Médico</Text>
 
@@ -146,7 +158,7 @@ export const styles = StyleSheet.create({
   text:{
     fontSize: 26, 
     marginBottom: 5, 
-    color: '#ffffff', }, 
+    color: '#293241', }, 
   
   title: { 
     fontSize: 30, 

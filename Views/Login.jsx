@@ -14,6 +14,7 @@ const icon = require('../assets/LogoOficial1.png');
 
 
 export function Login() {
+  
   const {login} = useAuth()
 
   const insets = useSafeAreaInsets();

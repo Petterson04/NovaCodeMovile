@@ -2,9 +2,10 @@ import React from 'react';
 import { View, Text, TextInput, Image, TouchableHighlight, StyleSheet, TouchableWithoutFeedback } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Link } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
 import { router } from 'expo-router';
 import { Keyboard } from 'react-native';
+import api from "../API/base";
 
 
 const icon = require('../assets/Recuperar.png');
@@ -13,22 +14,38 @@ const Icon = require ("../assets/LogoClaro.png");
 export default function NuevaContraseña() {
     const insets = useSafeAreaInsets();
     const [NuevaContra, setNuevaContra] = React.useState('');
-    
+    const { Codigo } = useLocalSearchParams(); // Obtener el código y correo desde los parámetros de la ruta
+    const { correo } = useLocalSearchParams();
     const [ConfirmarContra, setConfirmarContra] = React.useState(''); 
 
-    const cambiarContraseña = () => {
+
+
+    const cambiarContraseñapost = () => {
       if (NuevaContra !== ConfirmarContra) {
-        alert("Las contraseñas no coinciden.");
-      } else {
-        
+        alert("Las contraseñas no coinciden. Por favor, inténtalo de nuevo.");
+        return;
+      }
+      const response = api.post("/api/auth/reset-password", {
+        correo: correo,
+        codigo: Codigo,
+        newPwd: NuevaContra
+      })
+      .then(response => {
+        console.log("Contraseña cambiada:", response.data);
         alert("Contraseña cambiada exitosamente.");
         router.push('/');
-      }
-
+      })
+      .catch(error => {
+        console.error("Error al cambiar la contraseña:", error);
+        console.log("Correo:", correo);
+        console.log("Código:", Codigo);
+        console.log("Nueva Contraseña:", NuevaContra);
+        alert("Error al cambiar la contraseña: " + (error.response?.data?.message || error.message));
+      });
     }
     
+    
     return (
-       
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <LinearGradient
               colors={['#98c1d9', '#e0fbfc']}
@@ -37,7 +54,6 @@ export default function NuevaContraseña() {
                 end={{ x: 1, y: 1 }}
                 
               >
-                
                 <View style={{ alignItems: "flex-start", paddingTop:15 }}>
                                       <Image
                                         source={Icon}
@@ -96,7 +112,8 @@ export default function NuevaContraseña() {
                                     <TouchableHighlight style={stylesCs.botones}
                                     onPress={() => {
                                     
-                                        cambiarContraseña();
+                                        
+                                        cambiarContraseñapost();
                                     }            }
 
                                     >

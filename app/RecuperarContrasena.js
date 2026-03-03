@@ -2,30 +2,48 @@ import React from 'react';
 import { View, Text, TextInput, Image, TouchableHighlight, StyleSheet, KeyboardAvoidingView, TouchableWithoutFeedback } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Link, router } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { Keyboard, Platform } from 'react-native';
+import { navigate } from 'expo-router/build/global-state/routing';
+
+
 
 
 
 const icon = require('../assets/RecuperarContra.png');
 const Icon= require ("../assets/LogoClaro.png");
 
-export default function RecuperarContraseña() {
+export default function RecuperarContraseña({  }) {
     const insets = useSafeAreaInsets();
     const [Codigo, setCodigo] = React.useState(''); 
+    const {correo} = useLocalSearchParams(); 
 
   
 
 
 
 const verificarCodigo = () => {
-  // Lógica para verificar el código
+
   if (Codigo.length === 6) {
     router.push('/NuevaContra');
+  
   } else {
     alert("El código debe tener 6 dígitos.");
   }
 }
+
+const enviardatos = async () => {
+  router.push({
+    pathname: "/NuevaContra",
+    params: {
+      Codigo: Codigo,
+      correo: correo,
+    },
+  });
+};
+
+
+
     
     return (
       
@@ -99,6 +117,7 @@ const verificarCodigo = () => {
                     onPress={() => {
                       
                         verificarCodigo();
+                        enviardatos();
                     }}           >
                       <Text style={stylesCs.textoBoton}>Verificar Codigo</Text>
                   </TouchableHighlight>

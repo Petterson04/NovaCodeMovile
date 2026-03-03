@@ -1,41 +1,99 @@
-import { Link } from "expo-router";
-import {View, Text,TouchableOpacity, StyleSheet, TextInput} from "react-native";
+import React from "react";
+import { useState } from "react";
+import {View, Text,TouchableOpacity, StyleSheet, TextInput, Image, Keyboard, TouchableWithoutFeedback} from "react-native";
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from "expo-router";
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { useState } from "react";
 import api from "../API/base";
+import {useAuth} from "../API/context/AuthContext"
 
 
 
 
 
+const Icon= require("../assets/LogoClaro.png");
 
 export default function Perfil() { 
+    const {logout} = useAuth()
     const insets = useSafeAreaInsets();
     const [editMode, setEditMode] = useState(false)
     const [nombre, setNombre] = useState('')
     const [email, setEmail] = useState('')
-    const [edad,setEdad]=useState('')
+    const [edad,setEdad] =useState('')
     const [telefono, setTelefono] = useState('')
+    const [pwd, setPwd] = useState('')
 
-    
+
+    const obtenerPerfil = async () => {
+      try {
+          const response = await api.get("/api/auth/me")
+          
+          const data = response.data.usuario || {};
+
+          console.log("Perfil obtenido:", data);
+          setNombre(data.nombres || '');
+          setEdad(data.edad?.toString() || '');
+          setEmail(data.correo || '');
+          setTelefono(data.telefono || '');
+          setPwd(data.pwd || '');
+
+          
+
+
+    }catch(errore){
+      console.error("Error fetching profile:", errore);
+    }
+  };
+    React.useEffect(() => {
+      obtenerPerfil();
+    }, []);
+
+    const editarPerfil = async () => {
+      try {
+        const response = await api.put("/api/auth/me", 
+          
+          {
+            
+            nombres: nombre,
+            telefono: telefono,
+            edad: edad,
+            correo: email,
+            pwd: pwd,
+
+          });
+        console.log("Perfil actualizado:", response.data);
+      } catch (error) {
+        console.error("Error updating profile:", error);
+      }
+    };
     
 
 
 
     return (
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <LinearGradient
-        colors={['#004AAD', '#ffffff']}
+        colors={["#98c1d9", "#e0fbfc"]}
         style={{ flex: 1 }}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         >
+              <View style={{ alignItems: "flex-start", paddingTop:15 }}>
+                <Image
+                    source={Icon}
+                    style={{
+                      width:  120,
+                      height:  70,
+                      resizeMode: "center",
+                    }}
+                />
+              </View>
+
         <TouchableOpacity
                 onPress={() => router.back()}
                 style={{
-                    paddingTop: insets.top + 10,
+                    
                     paddingLeft: 15,
             }}
     >
@@ -46,7 +104,7 @@ export default function Perfil() {
 
     
     
-        <View style={{ flex: 1, justifyContent: 'Flex-start', alignItems: 'center', paddingTop: insets.top + 20, marginHorizontal: 20, paddingBottom: insets.bottom + 20 }}>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center',  marginHorizontal: 20, paddingBottom: insets.bottom + 50 }}>
             <Text style={styles.title}>Perfil View</Text>
             <Text style={styles.text}>Nombre</Text>
             <TextInput
@@ -70,6 +128,7 @@ export default function Perfil() {
             value={edad}
             onChangeText={setEdad}
             editable={editMode}
+            keyboardType="numeric"
             placeholder="Edad"  
             />    
             <Text style={styles.text}>telefono:</Text>
@@ -78,11 +137,18 @@ export default function Perfil() {
             value={telefono}
             onChangeText={setTelefono}
             editable={editMode}
+            keyboardType="numeric"
             placeholder="Telefono"
             />
+           
 
             <TouchableOpacity
-                onPress={() => setEditMode(!editMode)}
+                onPress={() => {
+                    if (editMode) {
+                        editarPerfil();
+                    }
+                    setEditMode(!editMode);
+                }}
                 style={styles.botones}
             >
             <Ionicons
@@ -96,12 +162,17 @@ export default function Perfil() {
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.cerrarSesionBoton}
-              onPress={() => router.replace('/Login')}
+              onPress={() => 
+                logout().then(() =>
+                router.replace('/')
+            )
+              }
             >
               <Text style={styles.textoBoton}>Cerrar Sesión</Text>
             </TouchableOpacity>
         </View>
         </LinearGradient>
+      </TouchableWithoutFeedback>
     );
 }
 
@@ -124,7 +195,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 26,
     marginBottom: 5,
-    color: '#ffffff',
+    color: '#293241',
   },
   title: {
     fontSize: 30,
